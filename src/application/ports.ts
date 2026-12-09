@@ -56,4 +56,6 @@ export interface ContentDependencies {
   authorization: ContentAuthorizationPolicy;
   signatures: ContentSignatureVerifier;
   mediaPolicy: ContentMediaPolicy;
+  /** Defaults to true in tests and unconfigured providers. */
+  requireApprovalEvidence?: boolean;
 }

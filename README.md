@@ -1,12 +1,12 @@
 # Back_FVL_AP_Contenidos
 
-Microservicio candidato de solo lectura para entregar el manifiesto vigente de contenidos aprobados por sede y descargar una versión inmutable de un recurso. Pertenece a U-05 de Atención al Parto.
+Microservicio candidato de solo lectura para entregar el manifiesto vigente de contenidos por contexto y descargar una versión inmutable de un recurso. Pertenece a U-05 de Atención al Parto.
 
 ## Estado y límites
 
-La distribución de publicaciones por volumen de solo lectura está disponible al configurar la fachada mTLS, los manifiestos, los artefactos y el almacén de confianza según el [runbook por ambiente](../aidlc-docs/construction/build-and-test/ap-integracion-backend.md).
+La distribución por volumen de solo lectura está disponible al configurar la fachada mTLS, los manifiestos y los artefactos. El almacén de confianza se requiere cuando `AP_RESOURCE_TRUST_POLICY=signed`.
 
-La implementación local incluye una fachada de identidad por mTLS, validación de manifiestos firmados y un almacén de artefactos direccionado por SHA-256 en volumen de solo lectura. El E2E Docker sirve un paquete técnico sintético. Sin fachada, publicación o llaves de confianza configuradas, `/readyz` devuelve `503` y los GET protegidos no entregan contenido.
+Mientras FVL define el perfil, configura explícitamente `AP_RESOURCE_TRUST_POLICY=pending` en `local`, `dev`, `qas` y `prd`. Si falta la variable, U-05 conserva el modo estricto `signed`. En `pending` mantiene autenticación, autorización, sede, vigencia, tipos MIME, estructura y SHA-256, pero no requiere firmas ni referencias de aprobación. Al confirmar FVL, configura `signed` y el trust store en todos los ambientes. El E2E Docker sirve un paquete técnico sintético, que no representa aprobación clínica ni autoriza su uso asistencial.
 
 U-05 no cambia el flujo de login ni contiene datos de pacientes. Los manifiestos y artefactos se montan desde el proceso de publicación externo; no hay endpoint público de publicación. FVL confirmó que la misma revisión oficial de contenidos se usa en local, `dev`, `qas` y `prd`; la aprobación editorial, llaves institucionales, host/gateway, certificados y publicación real siguen pendientes.
 

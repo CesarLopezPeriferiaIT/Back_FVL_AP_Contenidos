@@ -17,5 +17,5 @@ export interface ContentBundle {
   minimumAppVersion: string;
   items: readonly ContentItem[];
   digest: ContentDigest;
-  signature: DetachedSignature;
+  signature?: DetachedSignature;
 }
