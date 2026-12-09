@@ -9,6 +9,14 @@ export interface Environment {
   authorizationFacadeUrl: string | undefined;
   authorizationFacadeTransportReady: boolean;
   allowedMediaTypes: ReadonlySet<string>;
+  resourceTrustPolicy?: 'pending' | 'signed';
+}
+
+export function parseResourceTrustPolicy(value: string | undefined): 'pending' | 'signed' {
+  if (value === undefined || value === '' || value === 'signed') return 'signed';
+  if (value === 'pending') return 'pending';
+  if (value === 'signed') return 'signed';
+  throw new ServiceError('invalid', 'AP_RESOURCE_TRUST_POLICY debe ser pending o signed.');
 }
 
 function positiveInteger(value: string | undefined, fallback: number, name: string): number {

@@ -20,7 +20,7 @@ export async function getCurrentContentBundle(
   if (!(validFrom <= now && now <= validUntil)) {
     throw new ServiceError('expired', 'El catálogo está fuera de su vigencia.');
   }
-  if (!publication.approvalReference?.trim()) {
+  if (dependencies.requireApprovalEvidence !== false && !publication.approvalReference?.trim()) {
     throw new ServiceError('unavailable', 'La publicación no tiene evidencia de liberación.');
   }
   for (const item of publication.bundle.items) dependencies.mediaPolicy.assertAllowed(item.mediaType);

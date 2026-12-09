@@ -14,8 +14,7 @@
     "validUntil",
     "minimumAppVersion",
     "items",
-    "digest",
-    "signature"
+    "digest"
   ],
   "properties": {
     "schemaVersion": { "type": "string", "const": "1.0" },

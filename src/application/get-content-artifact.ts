@@ -25,7 +25,7 @@ export async function getContentArtifact(
   if (!(Date.parse(publication.bundle.validFrom) <= now && now <= Date.parse(publication.bundle.validUntil))) {
     throw new ServiceError('expired', 'La publicación está fuera de su vigencia.');
   }
-  if (!publication.approvalReference?.trim()) {
+  if (dependencies.requireApprovalEvidence !== false && !publication.approvalReference?.trim()) {
     throw new ServiceError('unavailable', 'La publicación no tiene evidencia de liberación.');
   }
 
