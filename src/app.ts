@@ -1,3 +1,9 @@
+/**
+ * Express application for the AP content service: health checks and content routes.
+ *
+ * @author Jhon E. Perez Y. <jhonperez@cbit-online.com>
+ * @version 1.0.0
+ */
 import express from 'express';
 import type { Environment } from './config/environment.js';
 import type { ContentDependencies } from './application/ports.js';

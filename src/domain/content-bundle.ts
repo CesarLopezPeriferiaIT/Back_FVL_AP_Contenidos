@@ -1,3 +1,9 @@
+/**
+ * Content bundle and detached signature entities.
+ *
+ * @author Jhon E. Perez Y. <jhonperez@cbit-online.com>
+ * @version 1.0.0
+ */
 import type { ContentItem, ContentDigest } from './content-item.js';
 
 export interface DetachedSignature {

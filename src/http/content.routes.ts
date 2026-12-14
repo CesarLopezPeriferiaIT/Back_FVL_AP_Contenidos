@@ -1,3 +1,9 @@
+/**
+ * Routes that return the current content bundle and content artifacts.
+ *
+ * @author Jhon E. Perez Y. <jhonperez@cbit-online.com>
+ * @version 1.0.0
+ */
 import { Router } from 'express';
 import type { ContentDependencies } from '../application/ports.js';
 import { getCurrentContentBundle } from '../application/get-current-content-bundle.js';

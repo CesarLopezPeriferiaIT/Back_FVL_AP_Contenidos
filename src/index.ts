@@ -1,3 +1,9 @@
+/**
+ * Entry point that reads the configuration and starts the AP content service.
+ *
+ * @author Jhon E. Perez Y. <jhonperez@cbit-online.com>
+ * @version 1.0.0
+ */
 import { createApp } from './app.js';
 import { readEnvironment } from './config/environment.js';
 import { createDependencies } from './infrastructure/dependencies.js';

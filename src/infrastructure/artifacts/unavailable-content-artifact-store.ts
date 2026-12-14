@@ -1,3 +1,9 @@
+/**
+ * Content artifact store that fails closed when not configured.
+ *
+ * @author Jhon E. Perez Y. <jhonperez@cbit-online.com>
+ * @version 1.0.0
+ */
 import type { ContentArtifactDescriptor } from '../../domain/content-artifact.js';
 import type { ContentArtifactStore, StoredContentArtifact } from '../../application/ports.js';
 import { ServiceError } from '../../domain/errors.js';

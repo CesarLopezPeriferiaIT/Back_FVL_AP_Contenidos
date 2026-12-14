@@ -1,3 +1,9 @@
+/**
+ * Use case that returns a published content artifact verified by digest.
+ *
+ * @author Jhon E. Perez Y. <jhonperez@cbit-online.com>
+ * @version 1.0.0
+ */
 import { isDeepStrictEqual } from 'node:util';
 import type { ContentItem } from '../domain/content-item.js';
 import { ServiceError } from '../domain/errors.js';

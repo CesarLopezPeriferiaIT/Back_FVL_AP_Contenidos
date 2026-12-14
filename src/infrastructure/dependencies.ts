@@ -1,3 +1,9 @@
+/**
+ * Composition of the content service dependencies for the configured environment.
+ *
+ * @author Jhon E. Perez Y. <jhonperez@cbit-online.com>
+ * @version 1.0.0
+ */
 import { parseResourceTrustPolicy, type Environment } from '../config/environment.js';
 import { AuthorizationFacadeClient } from '../identity/authorization-facade-client.js';
 import { AuthenticatedContentReadPolicy } from '../identity/authorization-policy.js';

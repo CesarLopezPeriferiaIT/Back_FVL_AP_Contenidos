@@ -1,3 +1,9 @@
+/**
+ * Ports between the content use cases and their repository, artifact and identity adapters.
+ *
+ * @author Jhon E. Perez Y. <jhonperez@cbit-online.com>
+ * @version 1.0.0
+ */
 import type { Readable } from 'node:stream';
 import type { ContentBundle } from '../domain/content-bundle.js';
 import type { ContentArtifactDescriptor } from '../domain/content-artifact.js';
