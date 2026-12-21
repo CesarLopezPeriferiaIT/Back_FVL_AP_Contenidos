@@ -1,0 +1,75 @@
+[
+  {
+    "approvalReference": "fvl-dev-sintetico-no-clinico",
+    "bundle": {
+      "schemaVersion": "1.0",
+      "siteId": "fvl-dev",
+      "version": "1.0.0",
+      "minimumAppVersion": "1.0.0",
+      "publishedAt": "2026-12-21T19:54:58Z",
+      "validFrom": "2026-12-21T00:00:00Z",
+      "validUntil": "2027-12-31T23:59:59Z",
+      "bundleId": "ap-fvl-dev-contenidos",
+      "items": [
+        {
+          "contentId": "ap-dev-ingreso",
+          "version": "1.0.0",
+          "mediaType": "application/json",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "45c2d3002fe6fa604591e60f93eca29f6baa4b477af8e19c7c1d13e7f631f5ac"
+          }
+        },
+        {
+          "contentId": "ap-dev-elegibilidad",
+          "version": "1.0.0",
+          "mediaType": "application/json",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "e0959ad3d445ca3f240be495127a3f746d242f952c53a7c7febb9739c560b3e8"
+          }
+        },
+        {
+          "contentId": "ap-dev-admision",
+          "version": "1.0.0",
+          "mediaType": "application/json",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "2aeeb8c17f7b451b7e8928b0d06abae47a638121e7018d84fcc8a78fd0b78e7e"
+          }
+        },
+        {
+          "contentId": "ap-dev-visitas",
+          "version": "1.0.0",
+          "mediaType": "application/json",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "c26929af6b5088618050294ef69897f3a794782aebd027fb3a1966dd05440763"
+          }
+        },
+        {
+          "contentId": "ap-dev-signos",
+          "version": "1.0.0",
+          "mediaType": "application/json",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "bd4973a27bd42f646afa6ddc59742ae84103e961cca9bad72dc09009b649e034"
+          }
+        },
+        {
+          "contentId": "ap-dev-bienestar-fetal",
+          "version": "1.0.0",
+          "mediaType": "application/json",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "be1a1336512dddb275e7f10bd939a66f5cb8ef95f53154812b2ba3f3ece2003f"
+          }
+        }
+      ],
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "97e4c4f26cee88feb20595d3a8eeb197001da8dc777980c9a16c87d0968cef94"
+      }
+    }
+  }
+]

@@ -45,6 +45,7 @@ Las peticiones protegidas requieren bearer y `X-API-Key`. El contrato de autoriz
 | `SERVICE_PREFIX` | vacío | Prefijo institucional previo a `/ap`. |
 | `AUTHORIZATION_FACADE_URL` | vacío | URL HTTPS de la fachada, pendiente de homologación D-01. |
 | `AUTHORIZATION_FACADE_TRANSPORT_READY` | `false` | Gate explícito del transporte de identidad servicio-a-servicio homologado. |
+| `AP_IDENTITY_MTLS_CERT_PATH`, `AP_IDENTITY_MTLS_KEY_PATH`, `AP_IDENTITY_MTLS_CA_PATH` | vacío | Certificado de cliente, llave y CA de la fachada, como archivos montados. Alternativa para runtimes que solo entregan variables (ECS): `AP_IDENTITY_MTLS_CERT_PEM_BASE64`, `AP_IDENTITY_MTLS_KEY_PEM_BASE64` y `AP_IDENTITY_MTLS_CA_PEM_BASE64` (PEM en base64 de una línea). Por cada pieza, ruta o PEM, no ambos. |
 | `CONTENT_ALLOWED_MEDIA_TYPES` | vacío | Allowlist exacta aprobada bajo D-06; vacío mantiene descarga bloqueada. |
 
 El cliente de identidad mTLS y los adaptadores de publicación montada/firma están implementados. El gate de transporte se habilita solo con certificados y URL correctos para el ambiente; no se deben reutilizar certificados ni secretos entre ambientes. El paquete sintético local acredita el flujo técnico, no la autorización clínica/editorial.
@@ -52,6 +53,8 @@ El cliente de identidad mTLS y los adaptadores de publicación montada/firma est
 ## Imagen de contenedor
 
 El `Dockerfile` usa etapas separadas, imagen Node 24 Alpine fijada por digest y usuario no root. El contexto excluye tests, `.env`, dependencias locales y artefactos previos. El healthcheck consulta `/healthz`; la plataforma debe usar `/readyz` para decidir si envía tráfico.
+
+Despliegue en dev: el paquete de contenidos de la sede está versionado en `release/` (ver `release/README.md`). `buildspec.yml` (CodeBuild) construye la imagen con ese paquete en `/app/release` (solo lectura), la publica en ECR `ap-contenidos-back-dev` y genera `imagedefinitions.json` para el contenedor `contenidos` de ECS. El servicio lo usa con `CONTENT_RELEASE_PATH=/app/release/contents.json` y `CONTENT_ARTIFACT_DIR=/app/release/artifacts`.
 
 ## Flujo de ambientes
 

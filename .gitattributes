@@ -1,0 +1,2 @@
+# Los artefactos de contenido se validan por su SHA-256 exacto: git no debe tocar sus fines de línea.
+release/artifacts/** -text
