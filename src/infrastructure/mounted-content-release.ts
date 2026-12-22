@@ -10,12 +10,23 @@ import { canonicalJson, loadTrust, sha256 } from './signed-release.js';
 
 const maxArtifactBytes = 16 * 1024 * 1024;
 
-export function mountedContentRelease(path: string, trustPath: string, directory: string) {
-  const trusted = loadTrust(trustPath);
+export function mountedContentRelease(
+  path: string,
+  trustPath: string | undefined,
+  directory: string,
+  trustPolicy: 'pending' | 'signed' = 'signed',
+) {
+  if (trustPolicy === 'signed' && !trustPath) {
+    throw new Error('Falta AP_RESOURCE_TRUST_PATH para publicar con firma.');
+  }
+  const trusted = trustPath ? loadTrust(trustPath) : undefined;
   const verifyManifest = (bundle: ContentBundle) => {
     const { signature, ...manifest } = bundle;
-    if (signature.profile !== 'jcs-ed25519' ||
-        bundle.digest.value.toLowerCase() !== sha256(canonicalJson(bundle.items)) ||
+    if (bundle.digest.value.toLowerCase() !== sha256(canonicalJson(bundle.items))) {
+      throw new ServiceError('integrity-failed', 'La huella del manifiesto no coincide.');
+    }
+    if (trustPolicy === 'pending') return;
+    if (!trusted || !signature || signature.profile !== 'jcs-ed25519' ||
         !trusted(signature.keyId, canonicalJson(manifest), Buffer.from(signature.value, 'base64'))) {
       throw new ServiceError('integrity-failed', 'La firma o la huella del manifiesto no coincide.');
     }
@@ -24,8 +35,9 @@ export function mountedContentRelease(path: string, trustPath: string, directory
   if (!Array.isArray(records) || !records.length) throw new Error('Falta la publicación de contenidos AP.');
   const releases = new Map<string, { bundle: ContentBundle; approvalReference: string; state: 'active' }>();
   for (const record of records) {
-    if (!record || typeof record.approvalReference !== 'string' || !record.approvalReference.trim()) {
-      throw new Error('Cada manifiesto requiere una referencia de aprobación.');
+    if (!record || (trustPolicy === 'signed' &&
+        (typeof record.approvalReference !== 'string' || !record.approvalReference.trim()))) {
+      throw new Error('Cada manifiesto requiere referencia de aprobación en modo firmado.');
     }
     const bundle = validateContentManifest(record.bundle);
     verifyManifest(bundle);
@@ -34,7 +46,11 @@ export function mountedContentRelease(path: string, trustPath: string, directory
         Date.parse(bundle.validFrom) >= Date.parse(bundle.validUntil)) {
       throw new Error('La publicación de contenidos contiene IDs duplicados o una vigencia inválida.');
     }
-    releases.set(bundle.siteId, { bundle, approvalReference: record.approvalReference, state: 'active' });
+    releases.set(bundle.siteId, {
+      bundle,
+      approvalReference: typeof record.approvalReference === 'string' ? record.approvalReference : '',
+      state: 'active',
+    });
   }
   return {
     repository: {
@@ -72,5 +88,6 @@ export function mountedContentRelease(path: string, trustPath: string, directory
       },
     },
     signatures: { async verify(bundle) { verifyManifest(bundle); } },
-  } satisfies Pick<ContentDependencies, 'repository' | 'artifacts' | 'signatures'>;
+    requireApprovalEvidence: trustPolicy === 'signed',
+  } satisfies Pick<ContentDependencies, 'repository' | 'artifacts' | 'signatures' | 'requireApprovalEvidence'>;
 }
