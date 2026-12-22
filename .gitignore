@@ -1,11 +1,12 @@
 node_modules/
 dist/
-.env
 coverage/
 *.log
 
 # Secretos, llaves y certificados: nunca en el repositorio (ni dentro de release/).
-.env*
+# .env se versiona temporalmente para que DevOps cargue la configuración en Secrets Manager (2026-12-22).
+# Contiene credenciales y llaves privadas: volver a ignorarlo cuando DevOps termine.
+.env.*
 !.env.example
 *.key
 *.pem
