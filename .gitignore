@@ -3,3 +3,12 @@ dist/
 .env
 coverage/
 *.log
+
+# Secretos, llaves y certificados: nunca en el repositorio (ni dentro de release/).
+.env*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt

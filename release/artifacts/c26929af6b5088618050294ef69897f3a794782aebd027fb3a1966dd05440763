@@ -1,0 +1,1 @@
+{"schemaVersion":"1.0","resourceType":"ap-offline-module","title":"Retomar visita","blocks":[{"kind":"text","text":"Abre Visitas y selecciona la atención guardada en tu cuenta para continuarla (HU-03)."},{"kind":"text","text":"Referencia técnica de prueba para el ambiente dev; no es contenido clínico aprobado."},{"kind":"module","moduleId":"ap-dev-ingreso","label":"Ingreso"}]}

@@ -1,0 +1,1 @@
+{"schemaVersion":"1.0","resourceType":"ap-offline-module","title":"Elegibilidad","blocks":[{"kind":"text","text":"Edad gestacional, embarazo múltiple, cesárea previa y presentación fetal (HU-01)."},{"kind":"text","text":"Referencia técnica de prueba para el ambiente dev; no es contenido clínico aprobado."},{"kind":"module","moduleId":"ap-dev-ingreso","label":"Ingreso"}]}
