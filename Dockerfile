@@ -19,6 +19,9 @@ WORKDIR /app
 COPY --from=production-deps --chown=node:node /app/node_modules ./node_modules
 COPY --from=build --chown=node:node /app/dist/src ./dist/src
 COPY --chown=node:node package.json ./package.json
+# Paquete de contenidos de la sede (D2), versionado en release/. Queda de solo lectura para el usuario
+# node. Se usa con CONTENT_RELEASE_PATH=/app/release/contents.json y CONTENT_ARTIFACT_DIR=/app/release/artifacts.
+COPY release/ ./release/
 USER node
 EXPOSE 3000
 STOPSIGNAL SIGTERM
